@@ -1,0 +1,60 @@
+{
+  "name": "agent-sync",
+  "version": "0.1.0",
+  "description": "Generate, sync, diff, and drift-check AI coding agent rule files and MCP configs from a single agent-sync.yaml.",
+  "keywords": [
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "cursor",
+    "antigravity",
+    "grok",
+    "gemini",
+    "mcp",
+    "cli",
+    "sync",
+    "drift-detection"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bmajor94/agent-sync.git"
+  },
+  "homepage": "https://github.com/bmajor94/agent-sync#readme",
+  "bugs": {
+    "url": "https://github.com/bmajor94/agent-sync/issues"
+  },
+  "bin": {
+    "agent-sync": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/cli.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm run build && npm test"
+  },
+  "dependencies": {
+    "commander": "^13.1.0",
+    "yaml": "^2.7.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}

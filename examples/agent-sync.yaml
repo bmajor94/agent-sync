@@ -1,0 +1,93 @@
+# Example agent-sync.yaml — try immediately with:
+#   npx agent-sync sync --config examples/agent-sync.yaml --dry-run
+#   npx agent-sync diff --config examples/agent-sync.yaml
+#   npx agent-sync check --config examples/agent-sync.yaml
+version: 1
+
+project:
+  name: acme-ai-platform
+  description: "Multi-agent developer toolkit built with TypeScript, strict typing, and MCP servers."
+  techStack:
+    - TypeScript 5.7 (ESM / NodeNext)
+    - Node.js >= 20
+    - Zod for runtime validation
+    - Vitest for unit and integration testing
+  commands:
+    install: npm ci
+    typecheck: npm run typecheck
+    build: npm run build
+    test: npm test
+  architecture: |
+    All domain logic lives in pure functions under `src/`. External integrations are isolated
+    behind adapter interfaces so unit tests run offline with zero network calls.
+
+rules:
+  global:
+    - title: Engineering Standards
+      items:
+        - Always run `npm run typecheck && npm test` before reporting a task complete.
+        - Use explicit `.js` extensions on relative ESM imports.
+        - Avoid adding third-party dependencies when Node.js built-ins suffice.
+    - title: Security & Secrets
+      items:
+        - Never hardcode API keys, tokens, or credentials in source or config files.
+        - Reference secrets exclusively via `${ENV_VAR}` placeholders.
+    - title: Git Workflow
+      items:
+        - Keep commits atomic and scoped to a single concern.
+        - Never force-push or rewrite shared branch history without explicit approval.
+
+  overrides:
+    claude:
+      - title: Claude Code Guidance
+        items:
+          - Present a brief plan before touching more than 3 files.
+          - Prefer targeted edits over full-file rewrites.
+    codex:
+      - "Optimize for clean, minimal diffs with full Vitest coverage."
+    cursor:
+      - "Respect existing barrel exports in `src/index.ts` and keep `.cursorrules` synced via `agent-sync`."
+    antigravity:
+      - "Act as supervisor: verify subagent outputs against `npm run typecheck` and `npm test`."
+    grok:
+      - title: Grok Build Guidance
+        items:
+          - Prioritize fast, verifiable CLI ergonomics and zero-config `npx` demos.
+          - Keep generated artifacts deterministic so CI drift checks stay green.
+
+mcp:
+  servers:
+    # Companion project: https://github.com/bmajor94/quota-guard
+    quota-guard:
+      command: npx
+      args:
+        - -y
+        - quota-guard-mcp
+        - mcp
+    github:
+      command: npx
+      args:
+        - -y
+        - "@modelcontextprotocol/server-github"
+      env:
+        GITHUB_PERSONAL_ACCESS_TOKEN: "${GITHUB_TOKEN}"
+    filesystem:
+      command: npx
+      args:
+        - -y
+        - "@modelcontextprotocol/server-filesystem"
+        - "."
+      targets:
+        - claude-mcp
+        - cursor-mcp
+
+targets:
+  claude: true
+  antigravity: true
+  codex: true
+  cursor: true
+  grok: true
+  claude-mcp: true
+  cursor-mcp: true
+  antigravity-mcp: true
+  grok-mcp: true
