@@ -1,5 +1,5 @@
 {
-  "name": "agent-sync",
+  "name": "@bmajor94/agent-sync",
   "version": "0.1.0",
   "description": "Generate, sync, diff, and drift-check AI coding agent rule files and MCP configs from a single agent-sync.yaml.",
   "keywords": [
@@ -19,14 +19,14 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/bmajor94/agent-sync.git"
+    "url": "git+https://github.com/bmajor94/agent-sync.git"
   },
   "homepage": "https://github.com/bmajor94/agent-sync#readme",
   "bugs": {
     "url": "https://github.com/bmajor94/agent-sync/issues"
   },
   "bin": {
-    "agent-sync": "./dist/cli.js"
+    "agent-sync": "dist/cli.js"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

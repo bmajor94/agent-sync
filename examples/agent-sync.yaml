@@ -1,7 +1,7 @@
 # Example agent-sync.yaml — try immediately with:
-#   npx agent-sync sync --config examples/agent-sync.yaml --dry-run
-#   npx agent-sync diff --config examples/agent-sync.yaml
-#   npx agent-sync check --config examples/agent-sync.yaml
+#   npx @bmajor94/agent-sync sync --config examples/agent-sync.yaml --dry-run
+#   npx @bmajor94/agent-sync diff --config examples/agent-sync.yaml
+#   npx @bmajor94/agent-sync check --config examples/agent-sync.yaml
 version: 1
 
 project:

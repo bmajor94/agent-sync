@@ -13,7 +13,7 @@ synchronizes, diffs, and drift-checks rule files (`CLAUDE.md`, `GEMINI.md`, `AGE
 ## Demo
 
 ```text
-$ npx agent-sync sync --config examples/agent-sync.yaml --dry-run
+$ npx @bmajor94/agent-sync sync --config examples/agent-sync.yaml --dry-run
 TARGET           KIND   PATH                   ACTION
 ---------------  -----  ---------------------  ----------------
 claude           rules  CLAUDE.md              CREATE (dry-run)
@@ -28,7 +28,7 @@ grok-mcp         mcp    .grok/mcp.json         CREATE (dry-run)
 
 Dry run: 9 created, 0 updated, 0 unchanged.
 
-$ npx agent-sync check
+$ npx @bmajor94/agent-sync check
 TARGET           KIND   PATH                   STATUS
 ---------------  -----  ---------------------  -------
 claude           rules  CLAUDE.md              IN-SYNC
@@ -79,17 +79,17 @@ flowchart LR
 
 ```bash
 # Try it immediately against the bundled example without modifying any files
-npx agent-sync sync --config examples/agent-sync.yaml --dry-run
-npx agent-sync diff --config examples/agent-sync.yaml
+npx @bmajor94/agent-sync sync --config examples/agent-sync.yaml --dry-run
+npx @bmajor94/agent-sync diff --config examples/agent-sync.yaml
 
 # Initialize a starter agent-sync.yaml in your repository
-npx agent-sync init
+npx @bmajor94/agent-sync init
 
 # Generate/update all configured agent rule files and MCP configs
-npx agent-sync sync
+npx @bmajor94/agent-sync sync
 
 # Verify there is zero drift (ideal for CI)
-npx agent-sync check
+npx @bmajor94/agent-sync check
 ```
 
 ## CLI Reference
@@ -125,7 +125,7 @@ Example GitHub Actions step:
 
 ```yaml
 - name: Verify AI agent configs are in sync
-  run: npx agent-sync check
+  run: npx @bmajor94/agent-sync check
 ```
 
 ### `diff`
